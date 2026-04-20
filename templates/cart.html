@@ -1,0 +1,13 @@
+<h2>Your Cart</h2>
+
+{% for item in items %}
+    <div>
+        <p>{{ item.product.name }} - {{ item.quantity }}</p>
+        <p>Total: {{ item.total_price }}</p>
+        <a href="{% url 'remove' item.id %}">Remove</a>
+    </div>
+{% endfor %}
+
+<h3>Total: {{ total }}</h3>
+
+<a href="{% url 'checkout' %}">Checkout</a>
